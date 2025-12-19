@@ -2,6 +2,8 @@
 
 Questa repository accompagna il talk "Bruno per test API versionati e CI-ready" presentato al **Tech Meetup Day @ SmartCityLab Milano** (19 dicembre 2025). L'obiettivo è mostrare, con un esempio pratico, come strutturare collezioni Bruno leggere, versionabili e pronte per la CLI.
 
+Slide Deck: [Click here](https://www.slideshare.net/slideshow/testing-api-open-source-con-bruno-techdaymeetup-2025-1c65/284722357)
+
 ## Contesto evento
 - **Quando:** venerdì 19 dicembre 2025 · 08:30 → 19:00
 - **Dove:** SmartCityLab Milano, Via Giuseppe Ripamonti 88

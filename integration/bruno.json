@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "type": "collection",
+  "name": "jsonplaceholder-users-suite",
+  "description": "Bruno integration tests for the JSONPlaceholder Users API",
+  "defaultEnvironments": [
+    "local"
+  ],
+  "scripts": {
+    "additionalContextRoots": [
+      "./lib"
+    ]
+  }
+}

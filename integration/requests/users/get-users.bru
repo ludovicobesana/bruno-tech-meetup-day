@@ -1,0 +1,50 @@
+meta {
+  name: Users - List fetch all
+  type: http
+  seq: 1
+  tags: ["smoke", "regression", "api/users"]
+}
+
+get {
+  url: {{base_url}}/users
+}
+
+headers {
+  x-api-version: {{api_version}}
+}
+
+script:pre-request {
+  const token = bru.getEnvVar('access_token');
+  const bearer = token && token !== 'replace-me' ? token : 'demo-token';
+  req.setHeader('Authorization', `Bearer ${bearer}`);
+}
+
+script:post-response {
+  const users = Array.isArray(res.body) ? res.body : [];
+  if (users.length > 0 && users[0].id) {
+    bru.setVar('sample_user_id', String(users[0].id));
+  }
+}
+
+tests {
+  test("Status code is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response is a populated array of users", function() {
+    expect(Array.isArray(res.body)).to.equal(true);
+    expect(res.body.length).to.be.above(0);
+  });
+
+  test("First user matches expected schema subset", function() {
+    const user = res.body[0];
+    expect(user).to.have.property('id');
+    expect(user).to.have.property('name');
+    expect(user).to.have.property('email');
+    expect(user).to.have.property('address');
+    expect(user.address).to.have.property('city');
+    expect(typeof user.id).to.equal('number');
+    expect(typeof user.name).to.equal('string');
+    expect(typeof user.email).to.equal('string');
+  });
+}

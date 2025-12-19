@@ -1,0 +1,20 @@
+{
+  "name": "local",
+  "variables": [
+    {
+      "name": "base_url",
+      "value": "https://jsonplaceholder.typicode.com",
+      "type": "plain"
+    },
+    {
+      "name": "api_version",
+      "value": "v1",
+      "type": "plain"
+    },
+    {
+      "name": "access_token",
+      "value": "demo-token",
+      "type": "plain"
+    }
+  ]
+}

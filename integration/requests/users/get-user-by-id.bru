@@ -1,0 +1,54 @@
+meta {
+  name: Users - Get by id valid
+  type: http
+  seq: 2
+  tags: ["smoke", "api/users"]
+}
+
+get {
+  url: {{base_url}}/users/{{target_user_id}}
+}
+
+headers {
+  x-api-version: {{api_version}}
+}
+
+script:pre-request {
+  const token = bru.getEnvVar('access_token');
+  const bearer = token && token !== 'replace-me' ? token : 'demo-token';
+  const currentVar = bru.getVar('target_user_id');
+  const defaultId = currentVar || '1';
+  const dynamicId = bru.getVar('sample_user_id') || defaultId;
+
+  bru.setVar('target_user_id', dynamicId);
+  req.setUrl(`${bru.getEnvVar('base_url')}/users/${dynamicId}`);
+  req.setHeader('Authorization', `Bearer ${bearer}`);
+}
+
+script:post-response {
+  if (res.body && res.body.company && res.body.company.name) {
+    bru.setVar('user_company_name', res.body.company.name);
+  }
+}
+
+tests {
+  const expectedId = Number(bru.getVar('target_user_id'));
+
+  test("Status code is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("Response contains required user fields", function() {
+    expect(res.body).to.have.property('id', expectedId);
+    expect(typeof res.body.name).to.equal('string');
+    expect(typeof res.body.email).to.equal('string');
+    expect(res.body).to.have.property('address');
+    expect(res.body.address).to.have.property('zipcode');
+  });
+
+  test("Company metadata is well formed", function() {
+    expect(res.body).to.have.property('company');
+    expect(typeof res.body.company.name).to.equal('string');
+    expect(typeof res.body.company.bs).to.equal('string');
+  });
+}
